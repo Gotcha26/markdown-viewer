@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name"            : "Markdown Viewer",
-  "version"         : "5.3",
+  "name"            : "Markdown Viewer (fork)",
+  "version"         : "5.3.1",
   "description"     : "Dark Mode • Themes • Autoreload • Mermaid Diagrams • MathJax • ToC • Syntax Highlighting",
 
   "homepage_url": "https://github.com/simov/markdown-viewer",
@@ -88,8 +88,11 @@
 
   "browser_specific_settings": {
     "gecko": {
-      "id": "markdown-viewer@outofindex.com",
-      "strict_min_version": "110.0"
+      "id": "markdown-viewer-fork@gotcha26.github.io",
+      "strict_min_version": "110.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
