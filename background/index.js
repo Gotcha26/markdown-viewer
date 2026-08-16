@@ -1,19 +1,26 @@
 
-importScripts('/vendor/markdown-it.min.js')
-importScripts('/vendor/marked.min.js')
-importScripts('/vendor/remark.min.js')
-importScripts('/background/compilers/markdown-it.js')
-importScripts('/background/compilers/marked.js')
-importScripts('/background/compilers/remark.js')
+// Chrome runs the background as a service worker, where these have to be
+// imported explicitly. Firefox runs it as an event page: the same files are
+// already listed in manifest.firefox.json under background.scripts, and
+// importScripts does not exist in that scope -- calling it unguarded throws
+// a ReferenceError on the first line and kills the whole background script.
+if (typeof importScripts === 'function') {
+  importScripts('/vendor/markdown-it.min.js')
+  importScripts('/vendor/marked.min.js')
+  importScripts('/vendor/remark.min.js')
+  importScripts('/background/compilers/markdown-it.js')
+  importScripts('/background/compilers/marked.js')
+  importScripts('/background/compilers/remark.js')
 
-importScripts('/background/storage.js')
-importScripts('/background/webrequest.js')
-importScripts('/background/detect.js')
-importScripts('/background/inject.js')
-importScripts('/background/messages.js')
-importScripts('/background/mathjax.js')
-importScripts('/background/xhr.js')
-importScripts('/background/icon.js')
+  importScripts('/background/storage.js')
+  importScripts('/background/webrequest.js')
+  importScripts('/background/detect.js')
+  importScripts('/background/inject.js')
+  importScripts('/background/messages.js')
+  importScripts('/background/mathjax.js')
+  importScripts('/background/xhr.js')
+  importScripts('/background/icon.js')
+}
 
 ;(() => {
   var storage = md.storage(md)
